@@ -121,7 +121,7 @@
   {
     "title": "Breaking Free — Thread Art Portrait by Yuvraj Nain",
     "category": "thread",
-    "price": "INR 25000",
+    "price": "INR 50,000",
     "status": "available",
     "featured_position": 4,
     "image": "/images/wall_mockup_1.jpg",
@@ -137,7 +137,7 @@
   {
     "title": "Unguarded",
     "category": "colour",
-    "price": "₹1,15,000",
+    "price": "₹1,35,000",
     "status": "available",
     "featured_position": 1,
     "image": "/images/lion-1-on-wall.jpg",
@@ -155,7 +155,7 @@
   {
     "title": "Side by Side or Two of Us",
     "category": "thread",
-    "price": "₹75,000",
+    "price": "₹1,00,000",
     "status": "sold",
     "featured_position": 1,
     "image": "/images/couple-1-on-wall.jpg",
@@ -173,7 +173,7 @@
   {
     "title": "The Squint",
     "category": "colour",
-    "price": "₹1,00,000",
+    "price": "₹1,25,000",
     "status": "available",
     "featured_position": 2,
     "image": "/images/lion-snarl-on-wall-1.jpg",
@@ -189,7 +189,7 @@
   {
     "title": "Mona Lisa, Threaded",
     "category": "colour",
-    "price": "₹2,50,000",
+    "price": "Not for Sale",
     "status": "available",
     "featured_position": 1,
     "image": "/images/mona-2-on-wall.jpg",
