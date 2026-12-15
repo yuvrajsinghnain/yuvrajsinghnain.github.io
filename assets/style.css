@@ -405,3 +405,16 @@ a.rv:hover .rv-foot{color:var(--fg)}
   .subnav .wrap{overflow-x:auto;scrollbar-width:none}
   .subnav .wrap::-webkit-scrollbar{display:none}
 }
+
+/* ---------- reviews: scrollable strip that also drifts on its own ---------- */
+.rv-viewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.rv-viewport::-webkit-scrollbar{display:none}
+.rv-viewport.dragging{cursor:grabbing;user-select:none}
+.rv-viewport.dragging a{pointer-events:none}
+.rv-grid.loop{display:flex;gap:0;width:max-content;align-items:stretch}
+.rv-grid.loop > .rv{flex:0 0 auto;width:min(360px,80vw);margin-right:var(--s3)}
+@media (max-width:720px){.rv-grid.loop > .rv{margin-right:var(--s2)}}
+.rv-arrows{display:flex;gap:.5rem}
+.rv-arrows button{width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--fg);border:1px solid var(--line);font-family:var(--body);font-size:1.05rem;cursor:pointer;transition:border-color .25s,color .25s}
+.rv-arrows button:hover{border-color:var(--brass);color:var(--brass)}
+@media (hover:none){.rv-arrows{display:none}}

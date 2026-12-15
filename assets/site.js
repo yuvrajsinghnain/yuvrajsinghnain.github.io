@@ -37,7 +37,7 @@
     colour:{label:'Colour string art', plural:'Colour string art', page:'colour.html', medium:'Coloured thread and nails on board'},
     pencil:{label:'Microsculpture', plural:'Microsculptures', page:'microsculpture.html', medium:'Pencil graphite, carved by hand'}
   };
-  const NUMERAL = {thread:'I', colour:'II', pencil:'III'};
+  const NUMERAL = {colour:'I', thread:'II', pencil:'III'};
 
   const getJSON = async (path, fallback) => {
     try { const r = await fetch(path, {cache:'no-cache'}); if (!r.ok) throw 0; return await r.json(); }
@@ -358,19 +358,48 @@
     const url = /^https?:\/\//.test((s.google_reviews_url || '').trim()) ? s.google_reviews_url.trim() : '';
     const grid = $('#rv-grid'); grid.innerHTML = '';
     list.forEach(r => grid.appendChild(rvCard(r, url)));
-    // Continuous horizontal flow: the cards are shown twice in a row and the strip slides left forever.
-    // It pauses while a visitor hovers or touches it. Switched off for visitors who ask for less motion.
-    if (list.length >= 2 && !reduce){
-      list.forEach(r => { const c = rvCard(r, url); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; grid.appendChild(c); });
-      grid.classList.add('flow');
-      grid.style.setProperty('--rv-dur', Math.max(24, list.length * 9) + 's');
-      const vp = $('#rv-viewport');
-      const pause = on => grid.classList.toggle('paused', on);
-      vp.addEventListener('touchstart', () => pause(true), {passive:true});
-      vp.addEventListener('touchend', () => setTimeout(() => pause(false), 1500), {passive:true});
-      vp.addEventListener('focusin', () => pause(true));
-      vp.addEventListener('focusout', () => pause(false));
-    } else grid.classList.add('scroll');
+    // A strip visitors can scroll themselves (swipe, trackpad, drag with the mouse, or the arrow buttons)
+    // that also drifts slowly on its own. The cards are shown twice so it loops without an end.
+    const vp = $('#rv-viewport');
+    const loop = list.length >= 2;
+    if (loop) list.forEach(r => { const c = rvCard(r, url); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; grid.appendChild(c); });
+    grid.classList.add('loop');
+    const half = () => grid.scrollWidth / 2;
+    const wrap = () => { if (!loop) return; const h = half(); if (vp.scrollLeft >= h + 2) vp.scrollLeft -= h; else if (vp.scrollLeft < 1) vp.scrollLeft += h; };
+    let pausedUntil = 0, hovering = false, visible = false, pos = 0, last = 0;
+    const hold = ms => { pausedUntil = performance.now() + ms; };
+    vp.addEventListener('scroll', () => { wrap(); if (Math.abs(vp.scrollLeft - pos) > 2) pos = vp.scrollLeft; }, {passive:true});
+    vp.addEventListener('mouseenter', () => { hovering = true; });
+    vp.addEventListener('mouseleave', () => { hovering = false; hold(800); });
+    vp.addEventListener('touchstart', () => hold(4000), {passive:true});
+    vp.addEventListener('wheel', () => hold(3000), {passive:true});
+    vp.addEventListener('focusin', () => hold(6000));
+    // drag to scroll with a mouse; a drag never counts as a click on the review link
+    let dragX = null, dragStart = 0, dragged = false;
+    vp.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dragX = e.clientX; dragStart = vp.scrollLeft; dragged = false; });
+    window.addEventListener('pointermove', e => { if (dragX === null) return; const dx = e.clientX - dragX; if (Math.abs(dx) > 5){ dragged = true; vp.classList.add('dragging'); } if (dragged){ vp.scrollLeft = dragStart - dx; hold(2500); } });
+    window.addEventListener('pointerup', () => { dragX = null; vp.classList.remove('dragging'); });
+    vp.addEventListener('click', e => { if (dragged){ e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    vp.addEventListener('dragstart', e => e.preventDefault());
+    // arrow buttons: one card at a time
+    const arrows = $('#rv-arrows');
+    if (arrows){
+      arrows.hidden = false;
+      const step = dir => { const card = grid.querySelector('.rv'); const w = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(card).marginRight || 0) : 320; hold(5000); vp.scrollBy({left: dir * w, behavior: reduce ? 'auto' : 'smooth'}); };
+      $('#rv-prev').onclick = () => step(-1); $('#rv-next').onclick = () => step(1);
+    }
+    if (loop) requestAnimationFrame(() => { vp.scrollLeft = 1; pos = 1; });
+    // slow automatic drift, only while the strip is on screen and nobody is using it
+    if (loop && !reduce){
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); }).observe(vp); else visible = true;
+      const speed = 28; // pixels per second
+      const tick = now => {
+        const dt = last ? Math.min(64, now - last) : 0; last = now;
+        if (visible && !hovering && dragX === null && now > pausedUntil){ pos += speed * dt / 1000; const h = half(); if (pos >= h + 1) pos -= h; vp.scrollLeft = pos; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
     const avg = list.reduce((t, r) => t + rvRating(r), 0) / list.length;
     const sc = $('#rv-score'); sc.innerHTML = '';
     const lab = document.createElement('span'); lab.className = 'rv-label'; lab.textContent = 'Google rating';
