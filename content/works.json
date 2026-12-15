@@ -2,7 +2,7 @@
   {
     "title": "Watch carved on pencil tip",
     "category": "pencil",
-    "price": " INR 25000",
+    "price": "₹35,000",
     "status": "sold",
     "featured_position": 8,
     "image": "/images/1630150190570.jpg",
@@ -31,7 +31,7 @@
   {
     "title": "Entangled Hearts",
     "category": "pencil",
-    "price": "INR 15000",
+    "price": "INR 25000",
     "status": "available",
     "featured_position": 6,
     "image": "/images/1635743722266.jpg",
@@ -45,7 +45,7 @@
   {
     "title": "Art Within a Pencil",
     "category": "pencil",
-    "price": "INR 15000",
+    "price": "INR 25000",
     "status": "sold",
     "featured_position": 7,
     "image": "/images/20220115_17113800.jpg",
@@ -121,7 +121,7 @@
   {
     "title": "Breaking Free — Thread Art Portrait by Yuvraj Nain",
     "category": "thread",
-    "price": "INR 50,000",
+    "price": "INR 72,000",
     "status": "available",
     "featured_position": 4,
     "image": "/images/wall_mockup_1.jpg",
@@ -137,7 +137,7 @@
   {
     "title": "Unguarded",
     "category": "colour",
-    "price": "₹1,35,000",
+    "price": "₹2,34,000",
     "status": "available",
     "featured_position": 1,
     "image": "/images/lion-1-on-wall.jpg",
@@ -155,7 +155,7 @@
   {
     "title": "Side by Side or Two of Us",
     "category": "thread",
-    "price": "₹1,00,000",
+    "price": "₹1,17,000",
     "status": "sold",
     "featured_position": 1,
     "image": "/images/couple-1-on-wall.jpg",
